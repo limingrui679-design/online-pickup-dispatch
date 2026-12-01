@@ -22,6 +22,8 @@ For the first seven accepted jobs of each episode, enumerate single-courier rout
 
 Compare rolling exact optimisation of the currently visible jobs, ten minutes of look-ahead and a full-information optimal schedule at the primary speed. Advance notice never permits departure for a job before acceptance. The online-to-oracle difference is a policy-specific hindsight gap. The paired zero- and ten-minute scenarios isolate a change in notice for the same scheduling rule.
 
+For congestion sensitivity, repeat both zero-notice exact planning and the full-information optimum on the seven-job prefixes at 12 and 24 km/h. Report the change in cost for the same blocks. The ten-minute notice experiment uses the primary speed.
+
 ## Publication checks
 
 Record every source hash, sampled episode, simulated assignment and operating outcome. Compare each policy on the same orders at each speed. Calculate paired uncertainty intervals by resampling entire city-days within cities. Keep all five cities in disaggregated tables and report Shanghai separately. Include a dispatcher-facing replay CLI, unit tests for visibility and resource constraints, independent route/cost validation, a held-out-city decision memo and a fresh-checkout reproduction job. All outcomes remain open until actually measured.
