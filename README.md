@@ -1,4 +1,6 @@
-# Online Pickup Dispatch
+<h1 align="center">Online Pickup Dispatch</h1>
+
+<p align="center"><a href="https://limingrui679-design.github.io/online-pickup-dispatch/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
 
 A pickup dispatcher has promised time windows, two couriers and a stream of newly accepted jobs. This project compares immediate assignment with rolling route planning and solves small instances exactly to measure what earlier notice buys. Five real city archives supply acceptance times, windows and stop locations. A release-time simulator supplies the alternative routes.
 
