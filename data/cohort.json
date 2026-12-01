@@ -1,0 +1,75 @@
+{
+  "cities": {
+    "cq": {
+      "calibration_days": 30,
+      "calibration_orders": 156459,
+      "daytime_evaluation_rows": 755801,
+      "depot_regions": 30,
+      "eligible_city_days": 159,
+      "eligible_region_half_hours": 5834,
+      "observed_dates": 189,
+      "sampled_episodes": 36,
+      "sampled_tasks": 864,
+      "source_rows": 1172703,
+      "unique_eligible_orders": 1172703,
+      "valid_before_deduplication": 1172703
+    },
+    "hz": {
+      "calibration_days": 30,
+      "calibration_orders": 238123,
+      "daytime_evaluation_rows": 1387467,
+      "depot_regions": 28,
+      "eligible_city_days": 160,
+      "eligible_region_half_hours": 14107,
+      "observed_dates": 190,
+      "sampled_episodes": 36,
+      "sampled_tasks": 864,
+      "source_rows": 2130456,
+      "unique_eligible_orders": 2130456,
+      "valid_before_deduplication": 2130456
+    },
+    "jl": {
+      "calibration_days": 30,
+      "calibration_orders": 25752,
+      "daytime_evaluation_rows": 166316,
+      "depot_regions": 15,
+      "eligible_city_days": 154,
+      "eligible_region_half_hours": 845,
+      "observed_dates": 184,
+      "sampled_episodes": 36,
+      "sampled_tasks": 864,
+      "source_rows": 261801,
+      "unique_eligible_orders": 261801,
+      "valid_before_deduplication": 261801
+    },
+    "sh": {
+      "calibration_days": 30,
+      "calibration_orders": 31912,
+      "daytime_evaluation_rows": 1000647,
+      "depot_regions": 26,
+      "eligible_city_days": 147,
+      "eligible_region_half_hours": 10138,
+      "observed_dates": 177,
+      "sampled_episodes": 36,
+      "sampled_tasks": 864,
+      "source_rows": 1424406,
+      "unique_eligible_orders": 1424406,
+      "valid_before_deduplication": 1424406
+    },
+    "yt": {
+      "calibration_days": 30,
+      "calibration_orders": 124035,
+      "daytime_evaluation_rows": 757356,
+      "depot_regions": 30,
+      "eligible_city_days": 159,
+      "eligible_region_half_hours": 6687,
+      "observed_dates": 189,
+      "sampled_episodes": 36,
+      "sampled_tasks": 864,
+      "source_rows": 1146781,
+      "unique_eligible_orders": 1146781,
+      "valid_before_deduplication": 1146781
+    }
+  },
+  "uncompressed_sha256": "a030e41a18ad3427052510e1b31243cf62bb8a10fb94b6e8a1fac9bd7391f290"
+}

@@ -33,8 +33,8 @@ def seconds(series):
     dates = pd.to_datetime(
         "2000-" + series.astype("string"), format="%Y-%m-%d %H:%M:%S", errors="coerce"
     )
-    raw = (dates.astype("int64") // 10**9) - 946684800
-    return raw.where(dates.notna(), -(10**8)).astype("int32")
+    raw = (dates - pd.Timestamp("2000-01-01")).dt.total_seconds()
+    return raw.fillna(-(10**8)).astype("int32")
 
 
 def rank(*parts):
