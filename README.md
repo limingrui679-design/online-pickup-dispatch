@@ -8,6 +8,8 @@ A pickup dispatcher has promised time windows, two couriers and a stream of newl
 
 ![Simulated deadline performance by city and exact scheduling scores by travel speed](results/dispatch.png)
 
+A second CP-SAT check starts from each courier’s last committed leg. Ten snapshots cover five cities on the archived rolling replay at 18 km/h. For each city, take the earliest eligible episode and departure within each full-bag stratum, with unequal courier states and four to seven visible jobs. Five snapshots have a courier at capacity. Independently priced route columns include separate starting locations and availability, the required depot return, and unloading. All ten native objectives match the certified optima. [Exact re-planning with committed couriers](comparisons/rolling-oracle.csv)
+
 ## How much search does an exact route need?
 
 The exact two-vehicle dispatcher groups partial routes by completed jobs, last stop and bag load. It prunes a prefix when another can complete every remaining suffix at least as cheaply and preserve the deterministic tie-break. This keeps the earliest arrival, cost and route order needed for exact decisions with deadlines and depot returns.

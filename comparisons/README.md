@@ -25,3 +25,7 @@ Rebuild the [published results](search-budget.csv) from the repository root.
 ```sh
 python -m comparisons.search_budget
 ```
+
+### Exact re-planning with committed couriers
+
+A second CP-SAT check starts from each courier’s last committed leg. Ten snapshots cover five cities on the archived rolling replay at 18 km/h. For each city, take the earliest eligible episode and departure within each full-bag stratum, with unequal courier states and four to seven visible jobs. Five snapshots have a courier at capacity. Independently priced route columns include separate starting locations and availability, the required depot return, and unloading. All ten native objectives match the certified optima. [Measured table](rolling-oracle.csv) · [Reproduction code](rolling_oracle.py)
