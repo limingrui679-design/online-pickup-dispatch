@@ -17,3 +17,7 @@ jobs:
         run: |
           python -m comparisons.search_budget > "$RUNNER_TEMP/comparison.csv"
           diff -u comparisons/search-budget.csv "$RUNNER_TEMP/comparison.csv"
+      - name: Exact re-planning with committed couriers
+        run: |
+          python -m comparisons.rolling_oracle > "$RUNNER_TEMP/secondary.csv"
+          diff -u comparisons/rolling-oracle.csv "$RUNNER_TEMP/secondary.csv"
