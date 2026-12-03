@@ -17,3 +17,11 @@ OR-Tools must report OPTIMAL for every instance. This five-job comparison stays 
 Install the reference environment with `python -m pip install -r comparisons/requirements.txt`. From the repository root, run `python -m comparisons.check`. The command recomputes every row of the public comparison.
 
 [Upstream project](https://github.com/google/or-tools) · [Upstream source snapshot inspected](https://github.com/google/or-tools/tree/b11de38f08fe25dbf7ecbecdaea900872b375e04)
+
+### How much search does an exact route need?
+
+Rebuild the [published results](search-budget.csv) from the repository root.
+
+```sh
+python -m comparisons.search_budget
+```

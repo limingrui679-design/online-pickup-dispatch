@@ -1,0 +1,6 @@
+city,episode,tasks,optimal_score_s,exhaustive_transitions,label_transitions
+cq,cq-05-28,8,1309,109600,5792
+hz,hz-06-05,8,1594,109600,3816
+jl,jl-06-05,8,785,109600,3786
+sh,sh-06-14,8,2746,109600,5369
+yt,yt-05-27,8,1823,109600,4672
