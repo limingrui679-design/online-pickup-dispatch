@@ -8,6 +8,12 @@ A pickup dispatcher has promised time windows, two couriers and a stream of newl
 
 ![Simulated deadline performance by city and exact scheduling scores by travel speed](results/dispatch.png)
 
+## How much search does an exact route need?
+
+The exact two-vehicle dispatcher groups partial routes by completed jobs, last stop and bag load. It prunes a prefix when another can complete every remaining suffix at least as cheaply and preserve the deterministic tie-break. This keeps the earliest arrival, cost and route order needed for exact decisions with deadlines and depot returns.
+
+For the first eight orders in the first archived episode of each of five LaDe cities, independent enumeration and the new solver returned identical objectives and ordered routes for both vehicles. Enumeration evaluated 109,600 transitions per city. The new solver evaluated 3,786–5,792, depending on the episode. These are candidate transitions on frozen instances. [City results](comparisons/search-budget.csv) · [Enumeration and solver replay](comparisons/search_budget.py)
+
 ## Use the dispatcher
 
 Python 3.11 or newer runs the replay and audits using the standard library. List the available city-days, inspect a route, or compare it with a seven-job hindsight schedule.

@@ -13,3 +13,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r comparisons/requirements.txt
       - run: python -m comparisons.check
+      - name: Prune dominated exact-routing prefixes with a complete-route oracle
+        run: |
+          python -m comparisons.search_budget > "$RUNNER_TEMP/comparison.csv"
+          diff -u comparisons/search-budget.csv "$RUNNER_TEMP/comparison.csv"

@@ -53,33 +53,37 @@ def exact(jobs, vehicles, roads, now):
     jobs = tuple(sorted(jobs, key=lambda j: j.id))
     full = (1 << len(jobs)) - 1
 
-    # Each prefix represents one order for a subset. Earliest arrival weakly
-    # minimises every tardiness penalty for that fixed route.
     def tours(start):
+        # For a visited subset, terminal location and load, an earlier and
+        # cheaper prefix can serve every remaining suffix at least as well.
+        # On equal costs retain the lexicographically earlier route whenever
+        # an earlier arrival might later be absorbed by a time window.
         best = {0: (0, ())}
-
-        def visit(mask, state, cost, route):
-            for k, job in enumerate(jobs):
-                bit = 1 << k
-                if mask & bit:
-                    continue
-                leg = roads.serve(state, job, now)
-                new_mask = mask | bit
-                new_cost = cost + leg.score
-                new_route = route + (k,)
-                previous = best.get(new_mask)
-                if previous is None or (new_cost, new_route) < previous:
-                    best[new_mask] = (new_cost, new_route)
-                # A non-best prefix can finish earlier or closer to the next job.
-                # Keep exploring all permutations to preserve exactness.
-                visit(
-                    new_mask,
-                    Vehicle(leg.finished, job.id, leg.load),
-                    new_cost,
-                    new_route,
-                )
-
-        visit(0, start, 0, ())
+        states = [{} for _ in range(full + 1)]
+        states[0][(start.location, start.load)] = [(start.available, 0, ())]
+        for mask, terminals in enumerate(states):
+            for (location, load), labels in terminals.items():
+                for time, cost, route in labels:
+                    vehicle = Vehicle(time, location, load)
+                    for k, job in enumerate(jobs):
+                        bit = 1 << k
+                        if mask & bit:
+                            continue
+                        leg = roads.serve(vehicle, job, now)
+                        next_mask = mask | bit
+                        next_cost = cost + leg.score
+                        next_route = route + (k,)
+                        result = (next_cost, next_route)
+                        if next_mask not in best or result < best[next_mask]:
+                            best[next_mask] = result
+                        frontier = states[next_mask].setdefault((job.id, leg.load), [])
+                        if any(t <= leg.finished and (c, r) <= result for t, c, r in frontier):
+                            continue
+                        frontier[:] = [
+                            (t, c, r) for t, c, r in frontier
+                            if not (leg.finished <= t and result <= (c, r))
+                        ]
+                        frontier.append((leg.finished, next_cost, next_route))
         return best
 
     first = tours(vehicles[0])
