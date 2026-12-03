@@ -11,7 +11,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
-from download import MANIFEST, ROOT, verified
+
+if __package__:
+    from .download import MANIFEST, ROOT, verified
+else:
+    from download import MANIFEST, ROOT, verified
 
 EPOCH = date(
     2000, 1, 1
@@ -51,7 +55,7 @@ def distance(a, b):
     return round(1.25 * 2 * 6371008.8 * math.asin(math.sqrt(min(1.0, term))))
 
 
-def city_episodes(code, raw):
+def city_episodes(code, raw, select_days=None):
     name, _, size, digest = MANIFEST["files"][code]
     path = raw / f"{code}.parquet"
     if not verified(path, size, digest):
@@ -108,6 +112,8 @@ def city_episodes(code, raw):
         if day not in chosen or score < chosen[day][0]:
             chosen[day] = (score, (day, reg, slot))
     sampled = sorted(sorted(chosen, key=lambda d: rank(593, code, d))[:36])
+    if select_days is not None:
+        sampled = select_days(sorted(chosen), sampled)
     grouped = first.groupby(keys, sort=False)
     episodes = []
     for day in sampled:

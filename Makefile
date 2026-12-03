@@ -6,3 +6,8 @@ verify:
 	$(PYTHON) -m tools.sensitivity --verify-only
 reproduce:
 	$(PYTHON) -m tools.reproduce --workers 3
+
+.PHONY: verify-guard
+verify-guard:
+	$(PYTHON) -m comparisons.guard_panel
+	$(PYTHON) -m comparisons.service_guard --workers 2

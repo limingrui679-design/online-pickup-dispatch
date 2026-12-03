@@ -2,8 +2,10 @@
 
 import argparse
 import json
+from pathlib import Path
 
-from .model import episodes
+from . import guard
+from .model import DATA, episodes
 from .replay import ONLINE, SMALL, metrics, replay
 
 
@@ -11,11 +13,27 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--episode", help="registered city-date code; --list shows all IDs")
     p.add_argument("--list", action="store_true")
-    p.add_argument("--policy", choices=sorted(set(ONLINE + SMALL)), default="rolling")
+    p.add_argument(
+        "--policy",
+        choices=sorted(set(ONLINE + SMALL + guard.POLICIES)),
+        default="rolling",
+    )
     p.add_argument("--speed", type=int, default=18)
     p.add_argument("--jobs", type=int, choices=(7, 24), default=24)
+    p.add_argument(
+        "--trace",
+        action="store_true",
+        help="show the two candidates at each guard decision",
+    )
+    p.add_argument("--panel", choices=("original", "additional"), default="original")
     a = p.parse_args()
-    data = list(episodes())
+    if a.trace and a.policy not in guard.POLICIES:
+        p.error("--trace requires service_guard or distance_choice")
+    additional = (
+        Path(__file__).resolve().parents[1]
+        / "comparisons/guard-panel/episodes.jsonl.gz"
+    )
+    data = list(episodes(DATA if a.panel == "original" else additional))
     if a.list:
         print("\n".join(e["id"] for e in data))
         return
@@ -27,7 +45,7 @@ def main():
         p.error("unknown city-date ID")
     if a.policy in ("exact_visible", "notice_10m", "hindsight") and a.jobs > 7:
         p.error("use --jobs 7 for exact comparisons")
-    path = replay(chosen, a.policy, a.speed, a.jobs)
+    path = replay(chosen, a.policy, a.speed, a.jobs, trace=a.trace)
     print(
         json.dumps(
             {

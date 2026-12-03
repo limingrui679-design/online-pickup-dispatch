@@ -4,6 +4,8 @@ Google OR-Tools CP-SAT solves an independent route-column set-partitioning model
 
 [Measured comparison](results.csv) · [Implementation](benchmark.py)
 
+A separate five-city experiment compares two online routes whenever new pickups become visible, protecting each order expected to finish on time under deadline-first dispatch. [Promise guard and fresh-date replay](PROMISE_GUARD.md)
+
 ## Result
 
 All 45 exact objective comparisons agree: three city-days in each of five cities at 12, 18 and 24 km/h. The benchmark takes the first five observed tasks per episode. The existing seven-task comparisons and the larger online replay remain separate experiments.
