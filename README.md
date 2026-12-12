@@ -1,5 +1,18 @@
 # Online Pickup Dispatch
 
+**[Live Demo · Dispatch](https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/online-pickup-dispatch/actions/workflows/product.yml)
+
+Route two couriers as orders arrive. Test a manual insertion and compare the resulting deadlines with the field audit.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Online Pickup Dispatch · Dispatch on desktop](product/screens/desktop.png)](https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 Can two couriers take a shorter route without turning a currently on-time pickup into a late one? The dispatcher compares two candidate schedules whenever work arrives. Only the next leg is committed. Public LaDe-P records provide the incoming orders, locations and promised windows.
 
 [**Replay both courier timelines and inspect each deadline →**](https://limingrui679-design.github.io/online-pickup-dispatch/) · [Dispatch rule](comparisons/PROMISE_GUARD.md) · [Source and sampling](comparisons/guard-panel/README.md)

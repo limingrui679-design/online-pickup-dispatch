@@ -1,0 +1,130 @@
+:root {
+  --accent: #00625d;
+  --bg: #f5f4ec;
+  --paper: #fffefa;
+  --muted: #5c6356;
+  --line: #d7dacb;
+  --ink: #182d29;
+  --pale: #dfede6;
+  --radius: 12px;
+  --max: 1230px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr);
+  gap: 1rem;
+  margin: 1.1rem auto;
+}
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  margin: 0.15rem 0 0.7rem;
+}
+.filters {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.75rem 1.3rem;
+  background: #203833;
+  color: white;
+  border-radius: 0.8rem;
+  margin: 1rem 0;
+}
+.filters select,
+.filters .seg button {
+  background: #2d4942;
+  border-color: #57756e;
+  color: white;
+}
+.filters label,
+.filters .label {
+  flex: 1;
+  color: #e1e8d9;
+}
+.filters .seg [aria-pressed="true"] {
+  background: #d3ecbb;
+  color: #163831;
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.scene .chart text {
+  text-anchor: middle;
+  font: bold 13px var(--mono);
+  fill: #153833;
+}
+#route {
+  background: #f1f1e6;
+  border-radius: 0.65rem;
+  cursor: crosshair;
+}
+#watch {
+  font: 600 1.5rem var(--mono);
+}
+.scene b:first-child {
+  color: #006968;
+}
+.scene .row b + b {
+  color: #9d411c;
+}
+.panel h3 {
+  margin-bottom: 0;
+}
+.tall {
+  max-height: 490px;
+}
+.tall thead {
+  position: sticky;
+  top: 0;
+}
+.scene .stats b {
+  font-size: 1.63rem;
+}
+.stack p {
+  max-width: 79ch;
+}
+.scene .stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+.scene .stats > div {
+  padding: 0.25rem 0.65rem;
+}
+@media (max-width: 1010px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters label {
+    min-width: 144px;
+  }
+  .scene .stats,
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scene .stats b {
+    font-size: 1.3rem;
+  }
+}
+@media (max-width: 550px) {
+  .filters label {
+    min-width: 118px;
+  }
+  .filters {
+    padding: 0.82rem;
+    gap: 0.55rem;
+  }
+  .filters .label {
+    flex-basis: 100%;
+  }
+  .filters select {
+    max-width: 100%;
+    padding: 0.5rem;
+  }
+  .scene .chart text {
+    font-size: 17px;
+  }
+  .two:not(form .two) {
+    grid-template-columns: 1fr;
+  }
+}

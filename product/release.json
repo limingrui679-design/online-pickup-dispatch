@@ -1,0 +1,29 @@
+{
+  "key": "pickup",
+  "live": "https://pickup-dispatch.limingrui2.chatgpt.site",
+  "repos": [
+    {
+      "name": "limingrui679-design/online-pickup-dispatch",
+      "revision": "b0d8379774d9afdcd28c9f24ad1832f1704c7d20"
+    }
+  ],
+  "tabs": {
+    "dispatch": 0,
+    "compare": 0,
+    "field": 0
+  },
+  "assets": {
+    "app.js": "ee2a726f6efd271c00240ba8bd4869b9b2d318f933e50738f1d6789944bbe470",
+    "config.js": "f527b7b926a5b97a158d27b1bd643bde965c818fe6815b518e64c04f27ecb588",
+    "core.css": "828c333e2d488e6dc002e2f7f62d603e36646b8ff7a7b774b892c723f8307bda",
+    "index.html": "fd1f2f7f249e084c0f1df429aa5ac0578f789529ceb1a9415628b678b152ed7b",
+    "pickup-data-license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "pickup-license.txt": "da459b590743fabd4997d17b0e88d14950284468ad13b5f81259d88b14c844b3",
+    "pickup-notice.txt": "ded73bbc24fcb69ff0904e1ac56140f6ebecd85aaa4f72d7eb818a57f419da62",
+    "pickup-panel.json": "fcee7143543ad5cfe12c5ffac77b172b0455fa5457b59a2a869bf9c9566c7768",
+    "pickup-source.json": "15bd2356cfce5aec770a6739820a146e57ae1a5ee180d37ea29e510f0b768b72",
+    "pickup.js": "fba37c93084c7a090e95f053054629228ca3c033644ec1970b10742f0fee0d0a",
+    "studio.js": "215c905eac80c985f674fdce78776cb5224d0b8bacee5c7ba13a276ede365f2c",
+    "style.css": "26790a6071499a71e6554bd29765ddc8b2de4ed645290270aac36bd9967b3303"
+  }
+}

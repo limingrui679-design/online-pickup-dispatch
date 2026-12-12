@@ -1,0 +1,14 @@
+# Data provenance
+
+[Cainiao AI's LaDe-P archive](https://huggingface.co/datasets/Cainiao-AI/LaDe-P/tree/f1ddd8dd163028dd5a8ab7d7c83b198ebd2f2167) contains anonymised pickup records from five Chinese cities. The publisher provides the archive for research and lists Apache 2.0 on the dataset card. [Dataset description and terms](https://huggingface.co/datasets/Cainiao-AI/LaDe-P) · [Original study](https://arxiv.org/abs/2306.10675)
+
+The reproducible episode fixtures use relative seconds, local task numbers and route-distance estimates. Original package and courier identifiers, precise coordinates and source files stay in the local download cache. The code licence applies to the implementation. Data provenance and the original authors' terms accompany the derived examples.
+
+Browser edition modifications
+
+36 additional city-days per city, 24 pickups per day. Local order numbers and relative times replace source identifiers.
+No customer, package, courier or region identifiers and no geographic coordinates. Each diagram uses an arbitrary local orientation derived from the published distance matrix via classical multidimensional scaling and rounded to 5 m.
+Historical-pair travel always uses exact integer matrix distances. New user-created stops use Euclidean distances in the diagram. Both represent travel proxies.
+Recorded pickup timestamps remain separate from the two-courier simulation. Flags compare the archived policies at 18 km/h with field completion times on the same orders.
+
+LaDe-P is distributed for research. See pickup-data-license.txt and pickup-source.json.

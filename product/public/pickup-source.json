@@ -1,0 +1,56 @@
+{
+  "source": "Cainiao-AI LaDe-P, anonymous pickup research data",
+  "publisher": "https://huggingface.co/datasets/Cainiao-AI/LaDe-P/tree/f1ddd8dd163028dd5a8ab7d7c83b198ebd2f2167",
+  "repository": "https://github.com/limingrui679-design/online-pickup-dispatch/tree/b0d8379774d9afdcd28c9f24ad1832f1704c7d20",
+  "study": "https://arxiv.org/abs/2306.10675",
+  "license": "Apache-2.0",
+  "publisher_files": {
+    "repository": "Cainiao-AI/LaDe-P",
+    "revision": "f1ddd8dd163028dd5a8ab7d7c83b198ebd2f2167",
+    "files": {
+      "cq": [
+        "Chongqing",
+        "pickup_cq-00000-of-00001-a172031e5392f9d3.parquet",
+        87748263,
+        "2aaf370433a6b0f346980493c9f4d145d6feda642d492282eb0b50a0b39fc212"
+      ],
+      "hz": [
+        "Hangzhou",
+        "pickup_hz-00000-of-00001-2641abebfe50648a.parquet",
+        147333101,
+        "89be9318ed7a7231cc66155df351e4d01c5c998f5c9b8eb372e691943b9cffdc"
+      ],
+      "jl": [
+        "Jilin",
+        "pickup_jl-00000-of-00001-9b430a56a935f284.parquet",
+        20772658,
+        "043bdc91ff0c5906ac810e6097407226bc2c51da68bda6f40727f57aaf2737f9"
+      ],
+      "sh": [
+        "Shanghai",
+        "pickup_sh-00000-of-00001-79fabe8088e723a2.parquet",
+        98191560,
+        "b2e52986c9e3f9c9b62bf966cfa54db2034337922a9b6baa2aede12a663179a2"
+      ],
+      "yt": [
+        "Yantai",
+        "pickup_yt-00000-of-00001-6d21a4dccd28ee03.parquet",
+        89205786,
+        "4c0263b4f33d5c21cc057842d96d18fb893d0bf79356e6cc784edf4c27b07a21"
+      ]
+    }
+  },
+  "episodes": 180,
+  "orders": 4320,
+  "fixture_uncompressed_sha256": "bba3f39638e09e2cc91a9012228f47c7284b290f7fea9f81ab211a7f7b695913",
+  "field_flags_sha256": "44a832e0e4b338b66360604f572f805791755d8751f73548360ec4f520346713",
+  "browser_fixture_sha256": "fcee7143543ad5cfe12c5ffac77b172b0455fa5457b59a2a869bf9c9566c7768",
+  "projection_max_error_metres": 6.7502,
+  "projection_mean_error_metres": 1.5797,
+  "transformations": [
+    "36 additional city-days per city, 24 pickups per day. Local order numbers and relative times replace source identifiers.",
+    "No customer, package, courier or region identifiers and no geographic coordinates. Each diagram uses an arbitrary local orientation derived from the published distance matrix via classical multidimensional scaling and rounded to 5 m.",
+    "Historical-pair travel always uses exact integer matrix distances. New user-created stops use Euclidean distances in the diagram. Both represent travel proxies.",
+    "Recorded pickup timestamps remain separate from the two-courier simulation. Flags compare the archived policies at 18 km/h with field completion times on the same orders."
+  ]
+}

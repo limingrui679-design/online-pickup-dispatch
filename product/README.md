@@ -1,0 +1,73 @@
+# Online Pickup Dispatch · Interactive edition
+
+[Dispatch](https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch)  ·  [Trade-offs](https://pickup-dispatch.limingrui2.chatgpt.site/#compare)  ·  [Field audit](https://pickup-dispatch.limingrui2.chatgpt.site/#field)
+
+Route two couriers as orders arrive. Test a manual insertion and compare the resulting deadlines with the field audit.
+
+[![Dispatch · desktop screenshot](screens/desktop.png)](https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch)
+
+## Try it
+
+Insert a pickup into an active route. Finish the day and compare distance and late stops. The field audit lets you check the warning rule against 4,320 orders. At 18 km/h the default rule flags 285 orders and identifies 10 of the 46 observed late pickups.
+
+Counterfactual routes use assumed speeds and service times. The field audit compares flags against recorded pickup times. The displayed route coordinates come from distance projections.
+
+<details>
+<summary>Mobile view</summary>
+
+<a href="https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch"><img src="screens/mobile.png" alt="Dispatch on a phone" width="315"></a>
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A["Dated pickup arrivals and service windows"] --> B["Lock travelled legs and insert new work"]
+  B --> C["Replay route choices at three speeds"]
+  C --> D["Compare deadlines and recorded outcomes"]
+  D --> E["Save locally, compare runs or export JSON"]
+```
+
+| Component | Responsibility |
+| --- | --- |
+| [Release manifest](release.json) | Maps each experiment to its research revision and records SHA-256 for every publicly served file. |
+| [Engine](public/pickup.js) | Runs the calculations used in the experiment. |
+| [Screen logic](public/app.js) | Maps input and scenario selections to the results shown on screen. |
+| [Browser controls](public/studio.js) | Handles navigation, reset, local run history, comparisons, source links and export. |
+| [Interaction tests](exercise.cjs) | Exercises this product’s controls and checks exported values. |
+
+Open the [entry view](https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch) and change one setting. Use **Save** to keep a run in this browser, then **Compare** to inspect a second configuration. **Export report** downloads settings, results and research revisions. The header’s **GitHub** link follows the active experiment.
+
+## Verification
+
+Reconstruct 2,160 route comparisons and 51,840 legs. Check 4,320 arrival prefixes, then inject one extra stop on each of 180 days and rerun the feasibility checks.
+
+[Algorithm checks](test.mjs) · [Technical notes](METHODS.md) · [Browser checks](browser.cjs) · [GitHub Actions](https://github.com/limingrui679-design/online-pickup-dispatch/actions/workflows/product.yml)
+
+From the repository root, start the app with the Python standard library. Serve the public directory only.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory product/public
+```
+
+Open [the local experiment](http://127.0.0.1:8080/#dispatch). The static site runs without an application server. For verification use Node.js 22 or later and Chrome in a separate terminal.
+
+```sh
+cd product
+npm test
+npm ci --ignore-scripts --no-audit --no-fund
+npm run test:browser
+```
+
+`npm test` works offline with the checked-in references. Browser tests launch a temporary loopback server, check five widths from 320 to 1,440 pixels and open each tab in a fresh 414-pixel context. They exercise exports, saved runs and repository links. The [workflow](../.github/workflows/product.yml) runs on pull requests and pushes to `main`. Run `npm run verify:live` after deployment to repeat the browser checks and compare every published file with this snapshot.
+
+## Rebuild the research inputs
+
+The full release is already in [public/](public/). To regenerate research data, run `python3 restore.py` from this directory in a clean working copy. It checks out the revisions below into the ignored `.inputs/` directory, using the local Git object store when possible. Additional repositories or missing revisions require access to GitHub.
+
+- [online-pickup-dispatch at `b0d83797`](https://github.com/limingrui679-design/online-pickup-dispatch/tree/b0d8379774d9afdcd28c9f24ad1832f1704c7d20)
+
+Run `python3 -B build.py` with Python 3.10+ and NumPy to rebuild the dispatch panel, coordinates and reference tables.
+
+Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
