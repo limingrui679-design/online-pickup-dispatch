@@ -148,7 +148,7 @@ function map(r) {
       stops.map(({ l, x, y, u, v }) => leader(x, y, u, v, colors[l.courier])).join("") +
       stops
         .map(({ l, u: x, v: y }) => {
-          return `<g transform="translate(${x} ${y})"><circle r="16" fill="${l.late ? "#f9c2b2" : "#fff"}" stroke="${colors[l.courier]}" stroke-width="2.2"/><text y="7">${l.id}</text><title>Stop ${l.id} · ${clock(r, l.finish)} · ${l.late ? "late" : "on time"}</title></g>`;
+          return `<g data-stop-id="${l.id}" transform="translate(${x} ${y})"><circle r="16" fill="${l.late ? "#f9c2b2" : "#fff"}" stroke="${colors[l.courier]}" stroke-width="2.2"/><text y="7">${l.id}</text><title>Stop ${l.id} · ${clock(r, l.finish)} · ${l.late ? "late" : "on time"}</title></g>`;
         })
         .join("") +
       '<g id="moving">' +
@@ -172,7 +172,15 @@ function desk(s) {
   return {
     html: `<div class="apart"><div><span class="eyebrow">${CITIES[r.city]} · ${r.day} · ${full ? "Day complete" : "Arrival " + r.count + " / 24"}</span><h1>Pickup dispatch</h1></div><div class="row">${b("Restart day", "restart") + (!full ? b("Finish day", "finish", "", "primary") : b("Compare routes", "_tab", "compare", "primary"))}</div></div>${controls(s)}
  <div class="layout"><section class="panel scene"><div class="apart"><strong id="watch">${clock(r, r.now)}</strong><div class="row"><b>● A</b><b>● B</b>${b("Replay travel", "animate")}</div></div>
- <div id="route">${map(r)}</div><small>Relative coordinates · solid commitments, dashed plans. Select the grid to place an extra stop. Leader lines connect displaced labels to their true positions.</small>
+ <div id="route">${map(r)}</div>
+ <div class="stop-key"><label>Inspect a stop<select id="inspect-stop"><option value="">All stops</option>${r.routes
+   .flat()
+   .map(
+     (l) =>
+       `<option value="${l.id}">${"AB"[l.courier]} · Stop ${l.id} · ${clock(r, l.finish)}</option>`,
+   )
+   .join("")}</select></label>
+ <p role="status" id="stop-note">Choose a stop to see its courier, deadline and time left.</p></div><small>Relative coordinates · solid commitments, dashed plans. ${full ? "" : "Select an empty spot to add a stop."} Leader lines connect displaced labels to their true positions.</small>
  ${stats([
    ["Planned distance", f(m.metres / 1000, 2) + " km"],
    ["Late finishes", m.late + " / " + m.jobs],
@@ -399,8 +407,27 @@ start({
     return s.tab === "dispatch" ? desk(s) : s.tab === "compare" ? comparison(s) : field(s);
   },
   ready(s, go) {
-    if (!$("#insert")) return;
+    const picker = $("#inspect-stop");
+    if (!picker) return;
+    const legs = replay(ep(s), s);
+    const read = () => {
+      const l = legs.legs.find((t) => String(t.id) === picker.value);
+      for (const mark of all("[data-stop-id]"))
+        mark.classList.toggle("stop-selected", Boolean(l) && mark.dataset.stopId === picker.value);
+      $("#stop-note").textContent = l
+        ? `Courier ${"AB"[l.courier]} · Stop ${l.id}. Due ${clock(legs, l.due)}. Finish ${clock(legs, l.finish)} · ${f(Math.abs(l.slack) / 60, 1)} min ${l.late ? "late" : "to spare"}.`
+        : "Choose a stop to see its courier, deadline and time left.";
+    };
+    picker.onchange = read;
     $("#route svg").onclick = (ev) => {
+      const mark = ev.target.closest("[data-stop-id]");
+      if (mark) {
+        picker.value = mark.dataset.stopId;
+        read();
+        return;
+      }
+      if (!$("#insert")) return;
+
       let p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(
           ev.currentTarget.getScreenCTM().inverse(),
         ),
@@ -409,6 +436,7 @@ start({
       $("#y").value = y;
       toast("New location ready. Choose a deadline and insert the stop.");
     };
+    if (!$("#insert")) return;
     $("#insert").onsubmit = (ev) => {
       ev.preventDefault();
       go("add", {
