@@ -1,0 +1,133 @@
+{
+  "training_last_day": "09-05",
+  "test_first_day": "09-14",
+  "training_by_excluded_city": {
+    "cq": {
+      "orders": 2280,
+      "late": 38
+    },
+    "hz": {
+      "orders": 2304,
+      "late": 38
+    },
+    "jl": {
+      "orders": 2352,
+      "late": 53
+    },
+    "sh": {
+      "orders": 2328,
+      "late": 39
+    },
+    "yt": {
+      "orders": 2256,
+      "late": 52
+    }
+  },
+  "total": {
+    "guard": 10,
+    "window": 9,
+    "window_fixed": 8,
+    "risk": 8,
+    "risk_fixed": 4,
+    "shuffle": 9,
+    "shuffle_fixed": 6,
+    "late": 46,
+    "budget": 285,
+    "uniform_mean": 8.3333,
+    "fixed_budget": 360,
+    "zero_budget_days": 134,
+    "late_on_zero_budget_days": 24
+  },
+  "by_city": {
+    "cq": {
+      "guard": 7,
+      "window": 7,
+      "window_fixed": 5,
+      "risk": 6,
+      "risk_fixed": 2,
+      "shuffle": 6,
+      "shuffle_fixed": 3,
+      "late": 17,
+      "budget": 92,
+      "uniform_mean": 6.1667,
+      "fixed_budget": 72,
+      "zero_budget_days": 25,
+      "late_on_zero_budget_days": 8
+    },
+    "hz": {
+      "guard": 2,
+      "window": 1,
+      "window_fixed": 2,
+      "risk": 2,
+      "risk_fixed": 1,
+      "shuffle": 2,
+      "shuffle_fixed": 1,
+      "late": 16,
+      "budget": 83,
+      "uniform_mean": 1.4167,
+      "fixed_budget": 72,
+      "zero_budget_days": 21,
+      "late_on_zero_budget_days": 8
+    },
+    "jl": {
+      "guard": 0,
+      "window": 0,
+      "window_fixed": 0,
+      "risk": 0,
+      "risk_fixed": 0,
+      "shuffle": 0,
+      "shuffle_fixed": 1,
+      "late": 1,
+      "budget": 8,
+      "uniform_mean": 0.0,
+      "fixed_budget": 72,
+      "zero_budget_days": 34,
+      "late_on_zero_budget_days": 1
+    },
+    "sh": {
+      "guard": 0,
+      "window": 0,
+      "window_fixed": 0,
+      "risk": 0,
+      "risk_fixed": 0,
+      "shuffle": 0,
+      "shuffle_fixed": 0,
+      "late": 4,
+      "budget": 37,
+      "uniform_mean": 0.0,
+      "fixed_budget": 72,
+      "zero_budget_days": 28,
+      "late_on_zero_budget_days": 4
+    },
+    "yt": {
+      "guard": 1,
+      "window": 1,
+      "window_fixed": 1,
+      "risk": 0,
+      "risk_fixed": 1,
+      "shuffle": 1,
+      "shuffle_fixed": 1,
+      "late": 8,
+      "budget": 65,
+      "uniform_mean": 0.75,
+      "fixed_budget": 72,
+      "zero_budget_days": 26,
+      "late_on_zero_budget_days": 3
+    }
+  },
+  "uniform_probability_at_least_guard_hits": 0.241253,
+  "paired_hit_difference_ci95": {
+    "guard_minus_window": [
+      0,
+      3
+    ],
+    "risk_minus_guard": [
+      -5,
+      0
+    ],
+    "risk_minus_window_fixed": [
+      -9,
+      0
+    ]
+  }
+}

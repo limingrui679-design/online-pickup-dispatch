@@ -79,3 +79,9 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 - **Did the shorter route miss more deadlines?** Pause after the same number of arrivals. Save the route and change the dispatch rule. Compare lateness, distance and completed jobs together. Travel speeds are assumptions.
 - **How much detour bought a punctual pickup?** Compare a plan with deadline-first on the same orders. Read the change in distance alongside the change in late stops. A longer route can be worthwhile when a deadline binds.
 - **Which alerts missed a recorded late pickup?** Hold the city fixed. Pick a second rule and compare hits with missed late pickups. Check the number flagged to see what the added coverage would cost in review work.
+
+## What if the alerts go to the wrong days?
+
+The route simulation flagged 285 pickups and caught 10 of 46 actual late completions. On 134 city-days it raised no alerts at all. That left 24 misses beyond the reach of any ranking within those days.
+
+[Open the comparison](https://pickup-dispatch.limingrui2.chatgpt.site/?study=equal-slots) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)

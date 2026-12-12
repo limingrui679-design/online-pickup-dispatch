@@ -1,0 +1,200 @@
+{
+  "name": "Pickup Dispatch",
+  "key": "pickup",
+  "ink": "#075b53",
+  "pale": "#e3f2ee",
+  "bg": "#153732",
+  "accent": "#aff1ce",
+  "headline": "Which delays are out of reach?",
+  "context": "5 cities  /  46 late orders",
+  "cap": "What happened to 46 late pickups?",
+  "nav": "Missed pickups",
+  "repo": "https://github.com/limingrui679-design/online-pickup-dispatch/tree/main/product/validation",
+  "tag": "Five cities · 4,320 pickup records",
+  "title": "What if the alerts go to the wrong days?",
+  "lead": "The route simulation flagged 285 pickups and caught 10 of 46 actual late completions. On 134 city-days it raised no alerts at all. That left 24 misses beyond the reach of any ranking within those days.",
+  "source": "LaDe-P · 180 held-out city-days · 24 orders per city-day",
+  "method": "Each method gets the same number of flags in each city-day. The risk score uses earlier records from other cities with a gap of at least seven days. The random reference uses exact sampling without replacement in every block.",
+  "scope": "These are retrospective checks against recorded completion times. The simulation does not use the original dispatch choices. With so few late orders, prospective use would require a larger evaluation.",
+  "views": [
+    {
+      "id": "equal-slots",
+      "label": "Equal slots",
+      "axis": "Late orders inside 285 alerts",
+      "unit": "late orders found",
+      "note": "The random row is an expectation. All other rows are observed counts.",
+      "question": "Can the ranking beat chance?",
+      "read": "At these quotas, random selection has a 24.1% chance of catching ten or more. The guard caught just one more than the shortest-window rule. There is little evidence to rely on the ranking.",
+      "rows": [
+        [
+          "Route guard",
+          10,
+          null,
+          null,
+          "18 km/h route simulation"
+        ],
+        [
+          "Short window",
+          9,
+          null,
+          null,
+          "Rank shortest windows first"
+        ],
+        [
+          "Risk score",
+          8,
+          null,
+          null,
+          "Earlier dates, other cities"
+        ],
+        [
+          "Random mean",
+          8.3333,
+          null,
+          null,
+          "Exact expectation"
+        ]
+      ],
+      "goal": 10,
+      "step": 1,
+      "precision": 2,
+      "direction": "ge"
+    },
+    {
+      "id": "missed-days",
+      "label": "Missed days",
+      "axis": "Late orders on days without any flags",
+      "unit": "missed late orders",
+      "note": "Each count is a lower bound on the misses under the original daily quotas.",
+      "question": "Where should the next slot go?",
+      "read": "Inspect cities where no ranking within a day could have caught these cases. Select any new allocation before looking at the outcomes.",
+      "rows": [
+        [
+          "Chongqing",
+          8,
+          null,
+          null,
+          "25 city-days without flags · 17 late orders in all"
+        ],
+        [
+          "Hangzhou",
+          8,
+          null,
+          null,
+          "21 city-days without flags · 16 late orders in all"
+        ],
+        [
+          "Jilin",
+          1,
+          null,
+          null,
+          "34 city-days without flags · 1 late orders in all"
+        ],
+        [
+          "Shanghai",
+          4,
+          null,
+          null,
+          "28 city-days without flags · 4 late orders in all"
+        ],
+        [
+          "Yantai",
+          3,
+          null,
+          null,
+          "26 city-days without flags · 8 late orders in all"
+        ]
+      ],
+      "goal": 0,
+      "step": 1,
+      "precision": 0,
+      "direction": "le"
+    },
+    {
+      "id": "two-per-day",
+      "label": "Two per day",
+      "axis": "Late orders inside 360 alerts",
+      "unit": "late orders found",
+      "note": "Each of 180 city-days receives two slots. The total budget changes here.",
+      "question": "Does a floor help on its own?",
+      "read": "A uniform floor restores coverage on quiet days but takes slots away from busy ones. Compare within this budget. A comparison across budgets would mix two changes.",
+      "rows": [
+        [
+          "Short window",
+          8,
+          null,
+          null,
+          "360 slots"
+        ],
+        [
+          "Risk score",
+          4,
+          null,
+          null,
+          "360 slots"
+        ],
+        [
+          "Seeded draw",
+          6,
+          null,
+          null,
+          "360 slots"
+        ]
+      ],
+      "goal": 8,
+      "step": 1,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "by-city",
+      "label": "By city",
+      "axis": "Route guard precision by city",
+      "unit": "hits per 100 flags",
+      "note": "The number of confirmed late pickups divided by all flags in the city.",
+      "question": "How much depends on Chongqing?",
+      "read": "Seven of ten hits come from one city. The number of observed events is too small to treat these city-level rates as stable forecasts.",
+      "rows": [
+        [
+          "Chongqing",
+          7.608695652173913,
+          null,
+          null,
+          "7 matches / 92 flags"
+        ],
+        [
+          "Hangzhou",
+          2.4096385542168677,
+          null,
+          null,
+          "2 matches / 83 flags"
+        ],
+        [
+          "Jilin",
+          0.0,
+          null,
+          null,
+          "0 matches / 8 flags"
+        ],
+        [
+          "Shanghai",
+          0.0,
+          null,
+          null,
+          "0 matches / 37 flags"
+        ],
+        [
+          "Yantai",
+          1.5384615384615385,
+          null,
+          null,
+          "1 matches / 65 flags"
+        ]
+      ],
+      "goal": 5,
+      "step": 0.5,
+      "precision": 2,
+      "direction": "ge"
+    }
+  ]
+}
