@@ -55,7 +55,6 @@
       area.append(line);
     }
   }
-  const avg = (values) => values.reduce((a, b) => a + b, 0) / values.length;
   const fixed = (value, digits = 2) => Number(value).toFixed(digits);
 
   const data = await (await fetch("field-times.json")).json();
@@ -107,15 +106,6 @@
     const all = days.flatMap((d) => d.orders),
       rows = all.filter((r) => r[1] !== null);
     const late = rows.filter((r) => r[1]).length;
-    asText(
-      "ev-result",
-      late +
-        " of " +
-        rows.length.toLocaleString("en-US") +
-        " matched pickups were recorded late. " +
-        (all.length - rows.length) +
-        " timestamps were unavailable.",
-    );
     const vals = sources.map(([name, idx]) => {
       let tp = 0,
         fp = 0;
@@ -134,10 +124,21 @@
         rate(tp, late),
       ];
     });
-    plot(
-      "Recorded late orders found (count)",
-      vals.map((r) => [r[0], r[1]]),
+    const guard = vals[2];
+    const missing = all.length - rows.length;
+    const count = rows.length.toLocaleString("en-US");
+    asText(
+      "ev-result",
+      `${late} of ${count} matched pickups were recorded late. The service guard found ${guard[1]} and flagged ${guard[2]} on-time pickups.` +
+        (missing ? ` ${missing} timestamps were unavailable.` : ""),
     );
+    function renderMetric() {
+      const column = Number(get("fmetric").value);
+      const heading = get("fmetric").selectedOptions[0].textContent;
+      plot(heading + " (count)", vals.map((r) => [r[0], r[column]]));
+    }
+    get("fmetric").onchange = renderMetric;
+    renderMetric();
     table(
       "ev-comparison",
       [

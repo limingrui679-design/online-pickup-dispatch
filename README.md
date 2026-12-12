@@ -13,6 +13,7 @@ At 18 km/h the service guard used **1.332 km per pickup**, against **1.681 km** 
 
 | Investigate | Evidence |
 | --- | --- |
+| Which simulated alerts match recorded late pickups? | [True alerts, misses and false alarms by city](comparisons/FIELD_TIMES.md) |
 | How dispatch behaves when new pickups arrive mid-route | [Original study](STUDY.md) |
 | Why protecting visible jobs can still lead to missed deadlines | [City comparisons and a Chongqing counterexample](comparisons/PROMISE_GUARD.md) |
 | When exact routing agrees with an independent solver | [Google OR-Tools comparison](comparisons/README.md) |

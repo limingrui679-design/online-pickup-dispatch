@@ -11,7 +11,7 @@
     <header>
       <div>
         <strong>Online Pickup Dispatch</strong>
-        <nav><a href="#new-evidence">Recorded pickups</a>
+        <nav>
           <a href="benchmark.html">Original benchmark</a
           ><a
             href="https://github.com/limingrui679-design/online-pickup-dispatch"
@@ -33,16 +33,26 @@
         </p>
       </div>
 
+<div class="analysis-choices" role="group" aria-label="Choose an analysis">
+  <a href="#new-evidence">Compare alerts with observed pickups <span aria-hidden="true">↓</span></a>
+  <a href="#replay-view">Replay two courier routes <span aria-hidden="true">↓</span></a>
+</div>
 <section class="evidence-panel" id="new-evidence" aria-labelledby="evidence-title">
 <h2 id="evidence-title">Which alerts match a late pickup in the field?</h2>
 <p>Match the replay to the timestamp of the same LaDe order. Rows show how many real late pickups each rule finds and how many punctual orders it flags. Both routes assume two simulated couriers at 18 km/h.</p>
-<div class="ev-controls"><label>City<select id="fcity"></select></label><label>Inspect a city-day<select id="fday"></select></label></div>
+<div class="ev-controls"><label>City<select id="fcity"></select></label></div>
 <p class="ev-lead" id="ev-result" aria-live="polite">Loading the recorded comparison…</p>
-<div id="ev-plot"></div>
+<div class="ev-controls"><label>Compare rules by<select id="fmetric">
+          <option value="1">Late orders detected</option><option value="2">False alerts</option>
+          <option value="3">Late orders missed</option>
+        </select></label></div>
+        <div id="ev-plot"></div>
 <div class="ev-table" id="ev-comparison"></div>
-<details><summary>Inspect predictions and recorded outcomes for the 24 orders on this date</summary><p id="ev-note"></p><div class="ev-table" id="ev-record"></div></details>
-<div class="ev-links"><a href="https://github.com/limingrui679-design/online-pickup-dispatch/blob/main/comparisons/FIELD_TIMES.md">Field comparison design</a><a href="field-times.json">Paired orders</a><a href="#day">Compare counterfactual routes</a></div>
+<details><summary>Inspect 24 individual orders on a selected date</summary><div class="ev-controls"><label>Inspect a city-day<select id="fday"></select></label></div><p id="ev-note"></p><div class="ev-table" id="ev-record"></div></details>
+<div class="ev-links"><a href="https://github.com/limingrui679-design/online-pickup-dispatch/blob/main/comparisons/FIELD_TIMES.md">Field comparison design</a><a href="field-times.json">Paired orders</a><a href="#replay-view">Compare counterfactual routes</a></div>
 </section>
+<h2 id="replay-view">Replay two routes on the same day</h2>
+
 <div class="controls">
         <label>Example city-day<select id="day"></select></label
         ><label>Speed<select id="speed"></select></label
