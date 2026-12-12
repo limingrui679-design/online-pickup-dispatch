@@ -71,3 +71,11 @@ The full release is already in [public/](public/). To regenerate research data, 
 Run `python3 -B build.py` with Python 3.10+ and NumPy to rebuild the dispatch panel, coordinates and reference tables.
 
 Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
+
+## How to compare runs
+
+Save a baseline in the relevant view, change one input and open **Compare**. Each saved column shows current minus saved for eligible measurements. Percentages use percentage points. A change in the comparison scope suppresses the arithmetic while retaining both observations. The exported JSON includes the reading guide, the relevant input changes and the signed differences.
+
+- **Did the shorter route miss more deadlines?** Pause after the same number of arrivals. Save the route and change the dispatch rule. Compare lateness, distance and completed jobs together. Travel speeds are assumptions.
+- **How much detour bought a punctual pickup?** Compare a plan with deadline-first on the same orders. Read the change in distance alongside the change in late stops. A longer route can be worthwhile when a deadline binds.
+- **Which alerts missed a recorded late pickup?** Hold the city fixed. Pick a second rule and compare hits with missed late pickups. Check the number flagged to see what the added coverage would cost in review work.

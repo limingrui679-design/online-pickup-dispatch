@@ -74,15 +74,63 @@ function projection(r) {
     invert: (a, b) => [Math.round((a - 340) / z + xm), Math.round((192 - b) / z + ym)],
   };
 }
-const cursor = (r, t) =>
-  [0, 1]
+// Route geometry is immutable. Only the callouts move, with leaders back to the true stops.
+function placeLabel(used, x, y) {
+  let best,
+    distance = Infinity;
+  const valid = (u, v) =>
+    u >= 22 &&
+    u <= 658 &&
+    v >= 22 &&
+    v <= 362 &&
+    used.every(([a, b]) => Math.hypot(a - u, b - v) >= 38);
+  if (valid(x, y)) best = [x, y];
+  else
+    for (let v = 24; v <= 360; v += 12)
+      for (let u = 24; u <= 656; u += 12) {
+        const d = (u - x) ** 2 + (v - y) ** 2;
+        if (d < distance && valid(u, v)) {
+          best = [u, v];
+          distance = d;
+        }
+      }
+  used.push(best || [x, y]);
+  return used[used.length - 1];
+}
+function stopLabels(r) {
+  const { pos } = projection(r);
+  const [a, b] = pos(r.points[0]);
+  const used = [
+    [a, b],
+    [a, b + 24],
+  ];
+  const stops = r.legs.map((l) => {
+    const [x, y] = pos(r.points[l.id]),
+      [u, v] = placeLabel(used, x, y);
+    return { l, x, y, u, v };
+  });
+  return { used, stops };
+}
+function leader(x, y, u, v, color) {
+  return x === u && y === v
+    ? ""
+    : `<path d="M${x} ${y}L${u} ${v}" stroke="${color}" stroke-width="1.8" fill="none"/><circle cx="${x}" cy="${y}" r="4" fill="${color}"/>`;
+}
+const cursor = (r, t) => {
+  const { used } = stopLabels(r),
+    { pos } = projection(r);
+  return [0, 1]
     .map((i) => {
-      let p = position(r, i, t),
-        [x, y] = projection(r).pos([p.x, p.y]);
-      return `<g transform="translate(${x} ${y})" pointer-events="none"><circle r="17" fill="${colors[i]}" opacity=".2"/><rect x="-11" y="-12" width="22" height="22" rx="6" fill="${colors[i]}"/><text y="4" style="fill:white">${"AB"[i]}</text><title>${p.status}</title></g>`;
+      const p = position(r, i, t),
+        [x, y] = pos([p.x, p.y]),
+        [u, v] = placeLabel(used, x, y);
+      return `<g pointer-events="none">${leader(x, y, u, v, colors[i])}<g transform="translate(${u} ${v})"><rect x="-16" y="-16" width="32" height="32" rx="6" fill="${colors[i]}"/><text y="7" style="fill:white">${"AB"[i]}</text><title>${p.status}</title></g></g>`;
     })
     .join("");
+};
+
 function map(r) {
+  const { stops } = stopLabels(r);
   const { pos } = projection(r),
     point = (i) => pos(r.points[i]).join(","),
     depot = pos(r.points[0]);
@@ -97,10 +145,10 @@ function map(r) {
         )
         .join("") +
       `<rect x="${depot[0] - 8}" y="${depot[1] - 8}" width="16" height="16" fill="#162f31"/><text x="${depot[0]}" y="${depot[1] + 25}">Hub</text>` +
-      r.legs
-        .map((l) => {
-          let [x, y] = pos(r.points[l.id]);
-          return `<g transform="translate(${x} ${y})"><circle r="10" fill="${l.late ? "#f9c2b2" : "#fff"}" stroke="${colors[l.courier]}" stroke-width="2.2"/><text y="4">${l.id}</text><title>Stop ${l.id} · ${clock(r, l.finish)} · ${l.late ? "late" : "on time"}</title></g>`;
+      stops.map(({ l, x, y, u, v }) => leader(x, y, u, v, colors[l.courier])).join("") +
+      stops
+        .map(({ l, u: x, v: y }) => {
+          return `<g transform="translate(${x} ${y})"><circle r="16" fill="${l.late ? "#f9c2b2" : "#fff"}" stroke="${colors[l.courier]}" stroke-width="2.2"/><text y="7">${l.id}</text><title>Stop ${l.id} · ${clock(r, l.finish)} · ${l.late ? "late" : "on time"}</title></g>`;
         })
         .join("") +
       '<g id="moving">' +
@@ -124,7 +172,7 @@ function desk(s) {
   return {
     html: `<div class="apart"><div><span class="eyebrow">${CITIES[r.city]} · ${r.day} · ${full ? "Day complete" : "Arrival " + r.count + " / 24"}</span><h1>Pickup dispatch</h1></div><div class="row">${b("Restart day", "restart") + (!full ? b("Finish day", "finish", "", "primary") : b("Compare routes", "_tab", "compare", "primary"))}</div></div>${controls(s)}
  <div class="layout"><section class="panel scene"><div class="apart"><strong id="watch">${clock(r, r.now)}</strong><div class="row"><b>● A</b><b>● B</b>${b("Replay travel", "animate")}</div></div>
- <div id="route">${map(r)}</div><small>Relative coordinates · solid commitments, dashed plans. Select the grid to place an extra stop. Overlapping stops are listed below.</small>
+ <div id="route">${map(r)}</div><small>Relative coordinates · solid commitments, dashed plans. Select the grid to place an extra stop. Leader lines connect displaced labels to their true positions.</small>
  ${stats([
    ["Planned distance", f(m.metres / 1000, 2) + " km"],
    ["Late finishes", m.late + " / " + m.jobs],

@@ -128,3 +128,7 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+.scene .plot-frame:not(.magnified) svg.chart {
+  min-width: 310px;
+}
