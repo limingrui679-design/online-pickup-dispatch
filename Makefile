@@ -1,6 +1,7 @@
 PYTHON ?= python3
 .PHONY: verify reproduce
 verify:
+	$(PYTHON) -m comparisons.explorer
 	$(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) -m tools.audit
 	$(PYTHON) -m tools.sensitivity --verify-only

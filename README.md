@@ -2,6 +2,10 @@
 
 <p align="center"><a href="https://limingrui679-design.github.io/online-pickup-dispatch/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
 
+Set a speed and a dispatch rule to replay both couriers, inspect individual deadlines and compare all four routes.
+
+![Distance and on-time service for four dispatch rules on 4,320 additional pickups in five cities.](comparisons/promise-guard/comparison.png)
+
 A pickup dispatcher has promised time windows, two couriers and a stream of newly accepted jobs. This project compares immediate assignment with rolling route planning and solves small instances exactly to measure what earlier notice buys. Five real city archives supply acceptance times, windows and stop locations. A release-time simulator supplies the alternative routes.
 
 **On 4,320 accepted pickups, rolling insertion shortened modelled travel from 1.73 to 1.45 km per job while on-time service moved from 92.6% to 91.9%.** The Shanghai holdout also favoured earliest-deadline dispatch on the weighted score, although its uncertainty interval crosses zero. Those results distinguish a distance-saving rule from the choice a dispatcher would make when deadlines carry more weight. [Five-city decision memo](results/REPORT.md) · [Source records and sampling](data/NOTICE.md) · [Registered experiment](PROTOCOL.md)
