@@ -42,3 +42,7 @@ make verify-guard
 ```
 
 The first command exposes the order set, two candidate routes, available couriers, selected plan and executed visits. The second independently reconstructs a fixed five-city sample. The last rebuilds all three results tables, verifies the two cohorts, matches the original published baseline scores and checks every new-policy decision against the independent implementation.
+
+## Choosing a city rule before dispatch
+
+Before each additional city-day, use only strictly earlier original-panel days from that city at the same speed. Among the four rules, retain those with no more cumulative late pickups than EDF on those earlier days. Choose the shortest cumulative distance among eligible rules, favouring EDF on ties. Fall back to EDF until seven earlier days are available. On the 180 additional city-days compare realized late pickups and metres against fixed EDF and fixed service guard at each speed. Date selection and the simulation stay fixed. This tests whether a historical punctuality constraint carries forward to new dates in the same city.
