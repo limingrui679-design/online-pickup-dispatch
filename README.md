@@ -17,6 +17,12 @@ At 18 km/h the service guard used **1.332 km per pickup**, against **1.681 km** 
 | Why protecting visible jobs can still lead to missed deadlines | [City comparisons and a Chongqing counterexample](comparisons/PROMISE_GUARD.md) |
 | When exact routing agrees with an independent solver | [Google OR-Tools comparison](comparisons/README.md) |
 
+## Measured pickup times
+
+The source recorded 46 late pickups among 4,320 matched orders. At 18 km/h the service guard flagged 285 orders, including 10 of the 46 recorded late pickups (3.51% precision, 21.74% recall). Deadline-first flagged 271, finding eight. The historical window-only rule found 13 while generating 1,035 false alerts. All-on-time classified 4,274 orders correctly but found zero late pickups. The field timestamps quantify the agreement of these flags; the original route comparisons continue to compare decisions under the two-courier assumptions.
+
+[Compare all five cities and inspect an order block](https://limingrui679-design.github.io/online-pickup-dispatch/#new-evidence) · [Protocol and calculations](comparisons/FIELD_TIMES.md)
+
 ## Use the dispatcher
 
 ```sh
