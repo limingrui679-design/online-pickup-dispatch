@@ -1,0 +1,665 @@
+{
+  "title": "Should pickup alerts share a daily budget?",
+  "answer": "Across 69,719 arrivals, hourly risk alerts caught 95 of 781 late pickups. Pooling the same daily cap caught 89. The paired weekly resampling range for pooling was -19 to +7 hits, including zero.",
+  "metric": "Late pickups flagged (orders)",
+  "unit": "",
+  "digits": 0,
+  "rows": [
+    [
+      "First two per hour",
+      63,
+      "6,033 alerts \u00b7 1.04% precision"
+    ],
+    [
+      "Risk \u00b7 two per hour",
+      95,
+      "6,018 alerts \u00b7 1.58% precision"
+    ],
+    [
+      "Urgency \u00b7 daily pool",
+      61,
+      "6,038 alerts \u00b7 1.01% precision"
+    ],
+    [
+      "Risk \u00b7 daily pool",
+      89,
+      "6,050 alerts \u00b7 1.47% precision"
+    ],
+    [
+      "Full roster \u00b7 risk",
+      89,
+      "6,100 alerts \u00b7 1.46% precision"
+    ]
+  ],
+  "method": "Fit on July 1\u2013August 24, then replay September\u2013October releases in five cities. At each arrival, compare its score to the estimated value of saving one review. Reserve two slots per hour or pool 20 per city-day. Full roster ranks all daily scores in hindsight, without outcomes.",
+  "boundary": "These are the first 24 eligible orders in each daytime hour. Alert counts vary under the same daily cap. A correct flag does not establish that a delay could have been prevented.",
+  "source": "Cainiao AI \u00b7 LaDe-P \u00b7 five published city files",
+  "sourceUrl": "https://huggingface.co/datasets/Cainiao-AI/LaDe-P",
+  "details": {
+    "fitting_orders": 62518,
+    "by_daily_budget": {
+      "10": {
+        "requests": 69719,
+        "late": 781,
+        "city_days": 305,
+        "first": {
+          "alerts": 3031,
+          "hits": 27,
+          "precision_pct": 0.891,
+          "recall_pct": 3.457,
+          "random_same_count": 33.33
+        },
+        "hourly": {
+          "alerts": 3027,
+          "hits": 50,
+          "precision_pct": 1.652,
+          "recall_pct": 6.402,
+          "random_same_count": 33.27
+        },
+        "slack": {
+          "alerts": 3028,
+          "hits": 31,
+          "precision_pct": 1.024,
+          "recall_pct": 3.969,
+          "random_same_count": 33.08
+        },
+        "pooled": {
+          "alerts": 3026,
+          "hits": 45,
+          "precision_pct": 1.487,
+          "recall_pct": 5.762,
+          "random_same_count": 33.08
+        },
+        "offline": {
+          "alerts": 3050,
+          "hits": 43,
+          "precision_pct": 1.41,
+          "recall_pct": 5.506,
+          "random_same_count": 33.38
+        }
+      },
+      "20": {
+        "requests": 69719,
+        "late": 781,
+        "city_days": 305,
+        "first": {
+          "alerts": 6033,
+          "hits": 63,
+          "precision_pct": 1.044,
+          "recall_pct": 8.067,
+          "random_same_count": 66.63
+        },
+        "hourly": {
+          "alerts": 6018,
+          "hits": 95,
+          "precision_pct": 1.579,
+          "recall_pct": 12.164,
+          "random_same_count": 66.34
+        },
+        "slack": {
+          "alerts": 6038,
+          "hits": 61,
+          "precision_pct": 1.01,
+          "recall_pct": 7.81,
+          "random_same_count": 65.81
+        },
+        "pooled": {
+          "alerts": 6050,
+          "hits": 89,
+          "precision_pct": 1.471,
+          "recall_pct": 11.396,
+          "random_same_count": 66.04
+        },
+        "offline": {
+          "alerts": 6100,
+          "hits": 89,
+          "precision_pct": 1.459,
+          "recall_pct": 11.396,
+          "random_same_count": 66.75
+        }
+      },
+      "30": {
+        "requests": 69719,
+        "late": 781,
+        "city_days": 305,
+        "first": {
+          "alerts": 9010,
+          "hits": 99,
+          "precision_pct": 1.099,
+          "recall_pct": 12.676,
+          "random_same_count": 99.85
+        },
+        "hourly": {
+          "alerts": 8977,
+          "hits": 134,
+          "precision_pct": 1.493,
+          "recall_pct": 17.157,
+          "random_same_count": 99.22
+        },
+        "slack": {
+          "alerts": 9083,
+          "hits": 95,
+          "precision_pct": 1.046,
+          "recall_pct": 12.164,
+          "random_same_count": 99.12
+        },
+        "pooled": {
+          "alerts": 9077,
+          "hits": 125,
+          "precision_pct": 1.377,
+          "recall_pct": 16.005,
+          "random_same_count": 98.88
+        },
+        "offline": {
+          "alerts": 9150,
+          "hits": 132,
+          "precision_pct": 1.443,
+          "recall_pct": 16.901,
+          "random_same_count": 100.13
+        }
+      }
+    },
+    "cities": {
+      "cq": {
+        "requests": 14512,
+        "late": 237,
+        "city_days": 61,
+        "first": {
+          "alerts": 1220,
+          "hits": 17,
+          "precision_pct": 1.393,
+          "recall_pct": 7.173,
+          "random_same_count": 19.9
+        },
+        "hourly": {
+          "alerts": 1217,
+          "hits": 27,
+          "precision_pct": 2.219,
+          "recall_pct": 11.392,
+          "random_same_count": 19.83
+        },
+        "slack": {
+          "alerts": 1188,
+          "hits": 11,
+          "precision_pct": 0.926,
+          "recall_pct": 4.641,
+          "random_same_count": 19.48
+        },
+        "pooled": {
+          "alerts": 1216,
+          "hits": 28,
+          "precision_pct": 2.303,
+          "recall_pct": 11.814,
+          "random_same_count": 19.81
+        },
+        "offline": {
+          "alerts": 1220,
+          "hits": 27,
+          "precision_pct": 2.213,
+          "recall_pct": 11.392,
+          "random_same_count": 19.9
+        }
+      },
+      "hz": {
+        "requests": 14622,
+        "late": 250,
+        "city_days": 61,
+        "first": {
+          "alerts": 1220,
+          "hits": 17,
+          "precision_pct": 1.393,
+          "recall_pct": 6.8,
+          "random_same_count": 20.86
+        },
+        "hourly": {
+          "alerts": 1219,
+          "hits": 34,
+          "precision_pct": 2.789,
+          "recall_pct": 13.6,
+          "random_same_count": 20.85
+        },
+        "slack": {
+          "alerts": 1218,
+          "hits": 16,
+          "precision_pct": 1.314,
+          "recall_pct": 6.4,
+          "random_same_count": 20.85
+        },
+        "pooled": {
+          "alerts": 1215,
+          "hits": 27,
+          "precision_pct": 2.222,
+          "recall_pct": 10.8,
+          "random_same_count": 20.77
+        },
+        "offline": {
+          "alerts": 1220,
+          "hits": 25,
+          "precision_pct": 2.049,
+          "recall_pct": 10.0,
+          "random_same_count": 20.86
+        }
+      },
+      "jl": {
+        "requests": 13273,
+        "late": 17,
+        "city_days": 61,
+        "first": {
+          "alerts": 1174,
+          "hits": 1,
+          "precision_pct": 0.085,
+          "recall_pct": 5.882,
+          "random_same_count": 1.51
+        },
+        "hourly": {
+          "alerts": 1174,
+          "hits": 5,
+          "precision_pct": 0.426,
+          "recall_pct": 29.412,
+          "random_same_count": 1.51
+        },
+        "slack": {
+          "alerts": 1220,
+          "hits": 3,
+          "precision_pct": 0.246,
+          "recall_pct": 17.647,
+          "random_same_count": 1.56
+        },
+        "pooled": {
+          "alerts": 1220,
+          "hits": 4,
+          "precision_pct": 0.328,
+          "recall_pct": 23.529,
+          "random_same_count": 1.56
+        },
+        "offline": {
+          "alerts": 1220,
+          "hits": 4,
+          "precision_pct": 0.328,
+          "recall_pct": 23.529,
+          "random_same_count": 1.56
+        }
+      },
+      "sh": {
+        "requests": 13947,
+        "late": 227,
+        "city_days": 61,
+        "first": {
+          "alerts": 1220,
+          "hits": 22,
+          "precision_pct": 1.803,
+          "recall_pct": 9.692,
+          "random_same_count": 19.88
+        },
+        "hourly": {
+          "alerts": 1212,
+          "hits": 20,
+          "precision_pct": 1.65,
+          "recall_pct": 8.811,
+          "random_same_count": 19.67
+        },
+        "slack": {
+          "alerts": 1204,
+          "hits": 28,
+          "precision_pct": 2.326,
+          "recall_pct": 12.335,
+          "random_same_count": 19.41
+        },
+        "pooled": {
+          "alerts": 1204,
+          "hits": 21,
+          "precision_pct": 1.744,
+          "recall_pct": 9.251,
+          "random_same_count": 19.42
+        },
+        "offline": {
+          "alerts": 1220,
+          "hits": 22,
+          "precision_pct": 1.803,
+          "recall_pct": 9.692,
+          "random_same_count": 19.88
+        }
+      },
+      "yt": {
+        "requests": 13365,
+        "late": 50,
+        "city_days": 61,
+        "first": {
+          "alerts": 1199,
+          "hits": 6,
+          "precision_pct": 0.5,
+          "recall_pct": 12.0,
+          "random_same_count": 4.48
+        },
+        "hourly": {
+          "alerts": 1196,
+          "hits": 9,
+          "precision_pct": 0.753,
+          "recall_pct": 18.0,
+          "random_same_count": 4.47
+        },
+        "slack": {
+          "alerts": 1208,
+          "hits": 3,
+          "precision_pct": 0.248,
+          "recall_pct": 6.0,
+          "random_same_count": 4.52
+        },
+        "pooled": {
+          "alerts": 1195,
+          "hits": 9,
+          "precision_pct": 0.753,
+          "recall_pct": 18.0,
+          "random_same_count": 4.49
+        },
+        "offline": {
+          "alerts": 1220,
+          "hits": 11,
+          "precision_pct": 0.902,
+          "recall_pct": 22.0,
+          "random_same_count": 4.56
+        }
+      }
+    },
+    "months": {
+      "09": {
+        "requests": 34174,
+        "late": 406,
+        "city_days": 150,
+        "first": {
+          "alerts": 2968,
+          "hits": 45,
+          "precision_pct": 1.516,
+          "recall_pct": 11.084,
+          "random_same_count": 34.86
+        },
+        "hourly": {
+          "alerts": 2957,
+          "hits": 48,
+          "precision_pct": 1.623,
+          "recall_pct": 11.823,
+          "random_same_count": 34.61
+        },
+        "slack": {
+          "alerts": 2964,
+          "hits": 37,
+          "precision_pct": 1.248,
+          "recall_pct": 9.113,
+          "random_same_count": 34.22
+        },
+        "pooled": {
+          "alerts": 2966,
+          "hits": 46,
+          "precision_pct": 1.551,
+          "recall_pct": 11.33,
+          "random_same_count": 34.31
+        },
+        "offline": {
+          "alerts": 3000,
+          "hits": 44,
+          "precision_pct": 1.467,
+          "recall_pct": 10.837,
+          "random_same_count": 34.91
+        }
+      },
+      "10": {
+        "requests": 35545,
+        "late": 375,
+        "city_days": 155,
+        "first": {
+          "alerts": 3065,
+          "hits": 18,
+          "precision_pct": 0.587,
+          "recall_pct": 4.8,
+          "random_same_count": 31.77
+        },
+        "hourly": {
+          "alerts": 3061,
+          "hits": 47,
+          "precision_pct": 1.535,
+          "recall_pct": 12.533,
+          "random_same_count": 31.72
+        },
+        "slack": {
+          "alerts": 3074,
+          "hits": 24,
+          "precision_pct": 0.781,
+          "recall_pct": 6.4,
+          "random_same_count": 31.59
+        },
+        "pooled": {
+          "alerts": 3084,
+          "hits": 43,
+          "precision_pct": 1.394,
+          "recall_pct": 11.467,
+          "random_same_count": 31.73
+        },
+        "offline": {
+          "alerts": 3100,
+          "hits": 45,
+          "precision_pct": 1.452,
+          "recall_pct": 12.0,
+          "random_same_count": 31.84
+        }
+      }
+    },
+    "other_cities_training": {
+      "requests": 69719,
+      "late": 781,
+      "city_days": 305,
+      "first": {
+        "alerts": 6033,
+        "hits": 63,
+        "precision_pct": 1.044,
+        "recall_pct": 8.067,
+        "random_same_count": 66.63
+      },
+      "hourly": {
+        "alerts": 5790,
+        "hits": 98,
+        "precision_pct": 1.693,
+        "recall_pct": 12.548,
+        "random_same_count": 65.04
+      },
+      "slack": {
+        "alerts": 5338,
+        "hits": 88,
+        "precision_pct": 1.649,
+        "recall_pct": 11.268,
+        "random_same_count": 62.66
+      },
+      "pooled": {
+        "alerts": 5485,
+        "hits": 93,
+        "precision_pct": 1.696,
+        "recall_pct": 11.908,
+        "random_same_count": 63.59
+      },
+      "offline": {
+        "alerts": 6100,
+        "hits": 92,
+        "precision_pct": 1.508,
+        "recall_pct": 11.78,
+        "random_same_count": 66.75
+      }
+    },
+    "hourly_minus_first": {
+      "paired_daily": [
+        0,
+        -2,
+        1,
+        0,
+        2,
+        0,
+        1,
+        -1,
+        -5,
+        -1,
+        0,
+        2,
+        -1,
+        4,
+        1,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        -1,
+        -2,
+        2,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        -2,
+        1,
+        -1,
+        1,
+        3,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        1,
+        0,
+        2,
+        2,
+        -3,
+        2,
+        2,
+        0,
+        1,
+        -2,
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "week_resample": [
+        4,
+        64
+      ]
+    },
+    "matched_full_use": {
+      "requests": 51621,
+      "late": 642,
+      "city_days": 223,
+      "first": {
+        "alerts": 4460,
+        "hits": 46,
+        "precision_pct": 1.031,
+        "recall_pct": 7.165,
+        "random_same_count": 54.45
+      },
+      "hourly": {
+        "alerts": 4460,
+        "hits": 78,
+        "precision_pct": 1.749,
+        "recall_pct": 12.15,
+        "random_same_count": 54.45
+      },
+      "slack": {
+        "alerts": 4460,
+        "hits": 52,
+        "precision_pct": 1.166,
+        "recall_pct": 8.1,
+        "random_same_count": 54.45
+      },
+      "pooled": {
+        "alerts": 4460,
+        "hits": 73,
+        "precision_pct": 1.637,
+        "recall_pct": 11.371,
+        "random_same_count": 54.45
+      },
+      "offline": {
+        "alerts": 4460,
+        "hits": 72,
+        "precision_pct": 1.614,
+        "recall_pct": 11.215,
+        "random_same_count": 54.45
+      }
+    },
+    "pooled_minus_hourly": {
+      "paired_daily": [
+        -1,
+        0,
+        3,
+        1,
+        -1,
+        -1,
+        -2,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        -4,
+        1,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        2,
+        0,
+        0,
+        -1,
+        -1,
+        -2,
+        0,
+        0,
+        -1,
+        1,
+        -2,
+        0,
+        1,
+        2,
+        -1,
+        0,
+        -1,
+        -2,
+        0,
+        1,
+        0,
+        1,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        3,
+        -1,
+        0,
+        0,
+        -1
+      ],
+      "week_resample": [
+        -19,
+        7
+      ]
+    }
+  }
+}

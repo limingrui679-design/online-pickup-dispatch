@@ -13,12 +13,12 @@
     "field": 0
   },
   "assets": {
-    "app.js": "b85d17994a42c25ed7fa9d4fcc608463002816ac3674939816c2b081ece07314",
+    "app.js": "066d4b16bf03b3b0191d2d7bb82703194127327c78e649201ed81305816d681c",
     "comparison.js": "2ad2db386952766dab2f33b341a5fe445b2846cd52c86bc97ff7851ae12a1ff2",
     "config.js": "f527b7b926a5b97a158d27b1bd643bde965c818fe6815b518e64c04f27ecb588",
     "core.css": "e62082a99193aca7d455d7ca390862babf07a26f52741f429ffd48a23b17b0ca",
     "evidence.json": "e40b0f958f71a86bb661a86cdbe5691873b6d4ac69135c9cf2cad56d0c0ed0fa",
-    "index.html": "174667c9ed57c4ae470cab557746d3e4cee167a6d459df9ce419ca59e6575949",
+    "index.html": "01830afcfa9ef24968e1c92d20b90fe9f36d8a705f61c63e7ab2f730847d28ae",
     "og.png": "ccd96eb078c0d6be76a4d281af9b1f4fd854fc900a04f7260e56af786cd351b1",
     "pickup-data-license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "pickup-license.txt": "da459b590743fabd4997d17b0e88d14950284468ad13b5f81259d88b14c844b3",
@@ -26,9 +26,11 @@
     "pickup-panel.json": "fcee7143543ad5cfe12c5ffac77b172b0455fa5457b59a2a869bf9c9566c7768",
     "pickup-source.json": "15bd2356cfce5aec770a6739820a146e57ae1a5ee180d37ea29e510f0b768b72",
     "pickup.js": "fba37c93084c7a090e95f053054629228ca3c033644ec1970b10742f0fee0d0a",
-    "studio.js": "2280996a2cc53cc29c0b288c24783179fb069b795047d4c697300e42f673b7fd",
-    "study.css": "1bfdae5df2b5cfe7ca841aba260d8f847e0aab1e14857f7efbc59f738b61918b",
-    "study.js": "0518023494914479c9385ce5af91d7450e55868f1b1c5fd17fb62ea51f951f0f",
+    "replication.js": "69c7928a13a28ce664c2b1ee50f639e4c05213c08ce43569eddbe00cdb9e4e73",
+    "replication.json": "9f00cb11e8179a411ca3222b965ae725160e7c93d8fa168d99dfbfab542669ff",
+    "studio.js": "d0a7019566756f73cab83af2e5d5fef7dbfa2dcb404bbccb6fae32a06f2fa3b3",
+    "study.css": "8fdce6c2d95afb5e70a6d9d89b5a36d263882181ea3dc17b8993b3288bdd79c9",
+    "study.js": "ed5dd90a5665a031e1c2516d57a02ba38f29d4aadcacec3edae09707e9f562a3",
     "style.css": "50e4dd389aa40fdbdbe4ba3198d89a7cbf3b4f308655501ecb0e92bfe0c531a1"
   }
 }

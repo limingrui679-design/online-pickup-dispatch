@@ -85,3 +85,13 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 The route simulation flagged 285 pickups and caught 10 of 46 actual late completions. On 134 city-days it raised no alerts at all. That left 24 misses beyond the reach of any ranking within those days.
 
 [Open the comparison](https://pickup-dispatch.limingrui2.chatgpt.site/?study=equal-slots) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+## Should pickup alerts share a daily budget?
+
+Across 69,719 arrivals, hourly risk alerts caught 95 of 781 late pickups. Pooling the same daily cap caught 89. The paired weekly resampling range for pooling was -19 to +7 hits, including zero.
+
+Fit on July 1–August 24, then replay September–October releases in five cities. At each arrival, compare its score to the estimated value of saving one review. Reserve two slots per hour or pool 20 per city-day. Full roster ranks all daily scores in hindsight, without outcomes.
+
+These are the first 24 eligible orders in each daytime hour. Alert counts vary under the same daily cap. A correct flag does not establish that a delay could have been prevented.
+
+[Compare the results](https://pickup-dispatch.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)

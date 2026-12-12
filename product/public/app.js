@@ -350,7 +350,33 @@ const defaults = {
   flag: "miss",
   ...startRun,
 };
+// Validate the complete public scenario before restoring a link.
+function canRestore(s, int, object) {
+  if (
+    !pan.some((t) => t.id === s.ep) ||
+    !["auto", "0", "1"].includes(s.owner) ||
+    !int(s.x, -50000, 50000) ||
+    !int(s.y, -50000, 50000) ||
+    !["all", ...Object.keys(CITIES)].includes(s.place) ||
+    !["service_guard", "due", "window", "none"].includes(s.alert) ||
+    !["miss", "false", "hit"].includes(s.flag)
+  )
+    return false;
+  if (
+    !int(s.count, 8, 24) ||
+    ![12, 18, 24].includes(s.speed) ||
+    !Object.hasOwn(names, s.policy) ||
+    typeof s.finish !== "boolean" ||
+    !object(s.owners) ||
+    !Array.isArray(s.extras) ||
+    s.extras.length !== 0
+  )
+    return false;
+  replay(ep(s), s);
+  return true;
+}
 start({
+  canRestore,
   brand: "Pickup Dispatch",
   icon: svg(
     34,
