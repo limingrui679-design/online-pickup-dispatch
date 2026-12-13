@@ -95,3 +95,15 @@ Fit on July 1–August 24, then replay September–October releases in five citi
 These are the first 24 eligible orders in each daytime hour. Alert counts vary under the same daily cap. A correct flag does not establish that a delay could have been prevented.
 
 [Compare the results](https://pickup-dispatch.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## Can every city spend the same 20 reviews on better alerts?
+
+Among 2,212,845 arrivals, each policy used 6,100 reviews. The risk score caught 204 late pickups versus 209 for earliest deadline, with a shorter median wait (20 vs 27 minutes).
+
+Keep the full September–October arrival stream. At each half-hour close, choose one still-open request from that interval if time remains before its deadline. Compare oldest first, earliest deadline and a frozen risk score on identical slots, with and without the 20-per-day limit.
+
+Waiting time is the simulated delay from acceptance to review. The hindsight bound uses future outcomes. Alerts measure identification only. They do not establish prevention.
+
+[Explore all 10 comparisons](https://pickup-dispatch.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.
