@@ -4,6 +4,8 @@
 
 Route two couriers as orders arrive. Test a manual insertion and compare the resulting deadlines with the field audit.
 
+[Remove Hangzhou from training](https://pickup-dispatch.limingrui2.chatgpt.site/?view=donors#dispatch). Among the same 4,880 reviews in the other four cities, the equal-city model drops from 192 verified late pickups to 137. Earliest deadline finds 161.
+
 <details>
 <summary>Preview on desktop and mobile</summary>
 

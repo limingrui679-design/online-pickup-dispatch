@@ -6,6 +6,27 @@ Route two couriers as orders arrive. Test a manual insertion and compare the res
 
 [![Dispatch · desktop screenshot](screens/desktop.png)](https://pickup-dispatch.limingrui2.chatgpt.site/#dispatch)
 
+## How much does a pickup alert depend on one donor city?
+
+[Hold Hangzhou out of scoring](https://pickup-dispatch.limingrui2.chatgpt.site/?view=donors#dispatch) · [Use pooled counts instead](https://pickup-dispatch.limingrui2.chatgpt.site/?view=donors&target=network&donors=1&method=1&period=all#dispatch) · [Review the original training table](https://github.com/limingrui679-design/online-pickup-dispatch/tree/777f95fc545bbe778d75235f58b32edf6bcc7099/comparisons/city_transfer)
+
+Leaving Hangzhou out of the **score** leaves 4,880 reviews in the other four cities. Averaging each target's four donor models finds 192 late pickups, ahead of earliest deadline at 161. Removing Hangzhou from **training too** changes 1,346 picks in those exact slots. The refit gains 35 hits and loses 90, leaving 137. Pooled counts retain 168.
+
+| Review window | Deadline | Four donors, equal weights | Three donors, equal weights | Picks changed after refit | Hits gained / lost |
+|---|---:|---:|---:|---:|---:|
+| September | 54 | 72 | 65 | 564 | 17 / 24 |
+| October | 107 | 120 | 72 | 782 | 18 / 66 |
+
+The training change costs seven hits in September and 48 in October. The single-city view lets you isolate the effect of each of the 15 possible donor sets. Across all five targets with four donors, averaging city risks finds 237 late pickups, pooling counts finds 233, and dropping the highest city risk for each candidate before averaging finds 176. The last rule can hide a useful signal concentrated in one city. The original deadline rule finds 209.
+
+**Design.** Every target stays out of the training counts and the smoothing prior. Fit 546 risk cells using the same three levels and the 100, 50 and 50 observation prior masses in the [original comparison](https://github.com/limingrui679-design/online-pickup-dispatch/tree/777f95fc545bbe778d75235f58b32edf6bcc7099/comparisons/city_transfer). The lower-envelope rule recomputes the mean after losing the highest contributor to each candidate, with a singleton kept intact. It can omit a different donor for each candidate. Identical scores keep the first eligible arrival. At each city, one review goes to each of the first 20 eligible half-hour queues a day. The historical deadline pick is available as a hit indicator, so pick changes are measured against the four-donor ranking only.
+
+**Replay.** The LaDe-P panel includes 61 dates in five cities. The 274,500 paired ranking checks reuse 6,100 slots. A hit is a historically late pickup flagged for review. The data contain no intervention outcomes. [Panel preparation and provenance](https://github.com/limingrui679-design/online-pickup-dispatch/tree/777f95fc545bbe778d75235f58b32edf6bcc7099/comparisons/city_transfer/prepare.py).
+
+**View rows** opens the comparison table. **Export CSV** downloads these values. **Share view** opens a link with the current choices. From `product/`, `python3 -I -B -S decisions/check.py` regenerates the data in memory. `node decisions/independent.mjs` repeats the calculation independently. `npm test` also runs the [boundary tests](decisions/edge_cases.py). Use Python 3.11+ and Node 22.
+
+[![Comparison with the starting settings](screens/decisions.png)](https://pickup-dispatch.limingrui2.chatgpt.site/?view=donors#dispatch)
+
 ## Try it
 
 Insert a pickup into an active route. Finish the day and compare distance and late stops. The field audit lets you check the warning rule against 4,320 orders. At 18 km/h the default rule flags 285 orders and identifies 10 of the 46 observed late pickups.
