@@ -1,6 +1,7 @@
 PYTHON ?= python3
 .PHONY: verify reproduce
 verify:
+	$(PYTHON) -m comparisons.city_transfer.audit
 	$(PYTHON) -m comparisons.field_times
 	$(PYTHON) -m comparisons.explorer
 	$(PYTHON) -m comparisons.prior_days
